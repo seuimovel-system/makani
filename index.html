@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Makani Beach Residence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        color: #4a4a4a;
+        overflow-x: hidden;
+        background: #f5f0e8;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Inter", sans-serif;
+      }
+
+      /* HERO + KITESURF (estrutura base) */
+      .hero-section,
+      .kitesurf-section {
+        position: relative;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      .hero-bg,
+      .kitesurf-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        z-index: -1;
+      }
+
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.3);
+      }
+
+      .hero-content {
+        position: relative;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+      }
+
+      .hero-title {
+        font-size: clamp(72px, 11vw, 160px);
+        font-weight: 600;
+        color: #f5f0e8;
+        letter-spacing: 12px;
+        text-align: center;
+      }
+
+      /* SEÇÃO CONVITE */
+      .convite-section {
+        position: relative;
+        background: #f5f0e8;
+        padding: 100px 5%;
+        z-index: 10;
+      }
+
+      .convite-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.1fr 1.2fr;
+        gap: 80px;
+        align-items: flex-start;
+      }
+
+      .convite-text p {
+        font-size: clamp(18px, 2.1vw, 21px);
+        color: #6b6b6b;
+        line-height: 1.8;
+        margin-bottom: 20px;
+      }
+
+      .convite-text strong {
+        color: #8b7355;
+        font-weight: 700;
+      }
+
+      .convite-video-wrapper h2 {
+        font-size: clamp(36px, 5vw, 52px);
+        font-weight: 700;
+        color: #8b7355;
+        margin-bottom: 30px;
+        line-height: 1.25;
+      }
+
+      .convite-video {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        background: #000;
+      }
+
+      .convite-video iframe {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border: none;
+      }
+
+      /* SEÇÃO EMPREENDIMENTO */
+      .empreendimento-section {
+        position: relative;
+        background: #f5f0e8;
+        padding: 0;
+        z-index: 10;
+        height: 700px;
+        overflow: hidden;
+      }
+
+      .empreendimento-container {
+        max-width: 100%;
+        margin: 0;
+        height: 100%;
+      }
+
+      .empreendimento-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 0;
+        margin-bottom: 0;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      /* SEÇÃO DIFERENCIAIS */
+      .diferenciais-section {
+        position: relative;
+        background: #d9d4cc;
+        padding: 100px 5%;
+        z-index: 10;
+      }
+
+      .diferenciais-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+      }
+
+      .diferenciais-gallery {
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        background: #000;
+      }
+
+      .gallery-track {
+        display: flex;
+        transition: transform 0.4s ease;
+      }
+
+      .gallery-track img {
+        width: 100%;
+        height: 450px;
+        flex-shrink: 0;
+        object-fit: cover;
+      }
+
+      .gallery-arrows {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        padding: 0 20px;
+        transform: translateY(-50%);
+        pointer-events: none;
+      }
+
+      .arrow {
+        width: 50px;
+        height: 50px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 24px;
+        color: #8b7355;
+        border: none;
+        pointer-events: auto;
+        transition: all 0.3s ease;
+      }
+
+      .arrow:hover {
+        background: #ffffff;
+        transform: scale(1.1);
+      }
+
+      .diferenciais-text h2 {
+        font-size: clamp(32px, 4.4vw, 46px);
+        font-weight: 500;
+        color: #8b7355;
+        margin-bottom: 40px;
+      }
+
+      .diferencial-item {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 25px;
+        align-items: flex-start;
+      }
+
+      .check-icon {
+        width: 30px;
+        height: 30px;
+        background: #8b7355;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+
+      .diferencial-item p {
+        font-size: clamp(17px, 2.1vw, 20px);
+        color: #6b6b6b;
+        line-height: 1.7;
+      }
+
+      .btn-saiba {
+        background: #f5f0e8;
+        color: #8b7355;
+        padding: 16px 50px;
+        border: none;
+        border-radius: 999px;
+        font-size: 18px;
+        font-weight: 500;
+        cursor: pointer;
+        margin-top: 30px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-saiba:hover {
+        background: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      /* SEÇÃO KITESURF (DESKTOP) */
+      .kitesurf-content {
+        position: relative;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 0 10%;
+        z-index: 2;
+      }
+
+      .kitesurf-box {
+        background: rgba(139, 115, 85, 0.96);
+        padding: 60px 70px;
+        border-radius: 120px 0 0 120px;
+        max-width: 720px;
+        backdrop-filter: blur(10px);
+      }
+
+      .kitesurf-box h2 {
+        font-size: clamp(34px, 4.4vw, 46px);
+        color: #ffffff;
+        margin-bottom: 25px;
+        font-weight: 600;
+      }
+
+      .kitesurf-box p {
+        font-size: clamp(16px, 2vw, 19px);
+        color: #ffffff;
+        line-height: 1.9;
+      }
+
+      .kitesurf-box strong {
+        font-weight: 700;
+      }
+
+      /* ===================== ÁREAS COMUNS (AJUSTADO + SETAS) ===================== */
+      .areas-section {
+        padding: 60px 0 80px;
+        background: #fff;
+        overflow: hidden;
+        position: relative;
+        z-index: 10;
+      }
+
+      .areas-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* wrapper para posicionar setas por cima */
+      .areas-slider-wrap {
+        position: relative;
+      }
+
+      /* CARROSSEL */
+      .areas-slider {
+        display: flex;
+        gap: 28px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding: 6px 6px 14px;
+        scroll-behavior: smooth;
+      }
+
+      .areas-slider::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* CARD */
+      .area-card {
+        flex: 0 0 auto;
+        width: clamp(280px, 32vw, 430px);
+        aspect-ratio: 4 / 5;
+        border-radius: 34px;
+        overflow: hidden;
+        background: #f3f0ee;
+        scroll-snap-align: start;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+      }
+
+      .area-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transform: scale(1.02);
+        transition: transform 0.45s ease;
+      }
+
+      .area-card:hover img {
+        transform: scale(1.07);
+      }
+
+      /* SETAS (ÁREAS) */
+      .areas-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 52px;
+        height: 52px;
+        border-radius: 999px;
+        border: none;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        font-size: 28px;
+        color: #8b7355;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+        transition: transform 0.2s ease, background 0.2s ease;
+        z-index: 5;
+      }
+
+      .areas-arrow:hover {
+        background: #ffffff;
+        transform: translateY(-50%) scale(1.06);
+      }
+
+      .areas-arrow.prev {
+        left: 8px;
+      }
+
+      .areas-arrow.next {
+        right: 8px;
+      }
+
+      /* LISTA DE ITENS (DENTRO DA MESMA SEÇÃO) */
+      .area-labels {
+        margin-top: 38px;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 30px;
+        background: transparent;
+      }
+
+      .label-column {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .area-label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .bullet {
+        width: 10px;
+        height: 10px;
+        background: #8b7355;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      .area-label span {
+        font-size: 17px;
+        color: #8b7355;
+        font-weight: 600;
+      }
+
+      /* SEÇÃO LOCALIZAÇÃO */
+      .localizacao-section {
+        position: relative;
+        background: #f5f0e8;
+        padding: 100px 5% 0;
+        z-index: 10;
+      }
+
+      .localizacao-container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .localizacao-header {
+        text-align: right;
+        margin-bottom: 40px;
+        padding-right: 5%;
+      }
+
+      .localizacao-header h2 {
+        font-size: clamp(28px, 4vw, 42px);
+        color: #8b7355;
+        font-weight: 400;
+        margin-bottom: 10px;
+      }
+
+      .localizacao-header p {
+        font-size: clamp(16px, 2vw, 20px);
+        color: #6b6b6b;
+      }
+
+      .mapa-container {
+        width: 100%;
+        height: 600px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+      }
+
+      .mapa-iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      /* SEÇÃO PLANTAS */
+      .plantas-section {
+        position: relative;
+        background: #f5f0e8;
+        padding: 100px 5%;
+        z-index: 10;
+      }
+
+      .plantas-container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .plantas-title {
+        text-align: center;
+        font-size: clamp(28px, 4vw, 42px);
+        color: #8b7355;
+        margin-bottom: 80px;
+        font-weight: 400;
+      }
+
+      .planta-item {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        margin-bottom: 80px;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .planta-image {
+        width: 100%;
+        border-radius: 12px;
+        object-fit: cover;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .planta-info {
+        background: #ffffff;
+        padding: 40px 32px 48px;
+        border-radius: 26px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        max-width: 420px;
+        width: 100%;
+      }
+
+      .planta-info h3 {
+        font-size: 32px;
+        font-weight: 700;
+        color: #5a4634;
+        margin-bottom: 32px;
+      }
+
+      .planta-feature {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+
+      .planta-feature p {
+        font-size: 18px;
+        color: #5d5d5d;
+      }
+
+      /* SEÇÃO FORMULÁRIO */
+      .form-section {
+        position: relative;
+        background: #f5f0e8;
+        padding: 100px 5%;
+        z-index: 10;
+      }
+
+      .form-container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: #e8e3da;
+        padding: 60px;
+        border-radius: 15px;
+      }
+
+      .form-container h2 {
+        text-align: center;
+        font-size: clamp(28px, 4vw, 38px);
+        color: #8b7355;
+        margin-bottom: 40px;
+        font-weight: 400;
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 18px 25px;
+        border: 2px solid transparent;
+        border-radius: 8px;
+        font-size: 16px;
+        background: white;
+        color: #4a4a4a;
+        transition: all 0.3s ease;
+      }
+
+      .form-group input::placeholder {
+        color: #b0b0b0;
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: #8b7355;
+      }
+
+      .btn-submit {
+        width: 100%;
+        padding: 20px;
+        background: #4a3829;
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-size: 20px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: all 0.3s ease;
+      }
+
+      .btn-submit:hover {
+        background: #3a2819;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      }
+
+      /* WHATSAPP FLOAT */
+      .whatsapp-float {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 70px;
+        height: 70px;
+        background: #25d366;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        cursor: pointer;
+        z-index: 1000;
+        transition: all 0.3s ease;
+      }
+
+      .whatsapp-float:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+      }
+
+      .whatsapp-float svg {
+        width: 40px;
+        height: 40px;
+        fill: white;
+      }
+
+      /* RODAPÉ */
+      .footer {
+        background: #ffffff;
+        padding: 60px 20px 40px;
+      }
+
+      .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      /* ÍCONES SOCIAIS */
+      .footer-social {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-bottom: 40px;
+      }
+
+      .social-icon {
+        width: 55px;
+        height: 55px;
+        background: #c9a961;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 25px rgba(201, 169, 97, 0.3);
+      }
+
+      .social-icon svg {
+        width: 22px;
+        height: 22px;
+        fill: #fff;
+      }
+
+      .social-icon:hover {
+        background: #b8941f;
+        transform: translateY(-5px) scale(1.1);
+        box-shadow: 0 12px 30px rgba(201, 169, 97, 0.4);
+      }
+
+      .footer-location h3 {
+        font-size: 28px;
+        font-weight: 600;
+        color: #333333;
+        margin-bottom: 8px;
+      }
+
+      .footer-location p {
+        font-size: 16px;
+        color: #666666;
+        line-height: 1.6;
+      }
+
+      .footer-divider {
+        width: 100%;
+        height: 2px;
+        margin: 32px 0 28px;
+        background: #1aa89c;
+      }
+
+      .footer-logo img {
+        max-height: 90px;
+        width: auto;
+        display: block;
+        margin: 0 auto 16px;
+      }
+
+      .footer-company h4 {
+        font-size: 22px;
+        font-weight: 600;
+        color: #333333;
+        margin-bottom: 4px;
+      }
+
+      .footer-company p {
+        font-size: 15px;
+        color: #666666;
+        line-height: 1.5;
+      }
+
+      .footer-legal p {
+        margin-top: 18px;
+        font-size: 13px;
+        color: #999999;
+        font-style: italic;
+      }
+
+      /* SEÇÃO "Conheça o Makani" MOBILE – escondida no desktop */
+      .conheca-makani-mobile {
+        display: none;
+      }
+
+      /* ===================== RESPONSIVO ===================== */
+      @media (max-width: 1024px) {
+        .convite-container,
+        .diferenciais-container,
+        .planta-item {
+          grid-template-columns: 1fr;
+          gap: 50px;
+        }
+
+        .planta-item {
+          margin-bottom: 60px;
+        }
+
+        .area-labels {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      @media (max-width: 900px) {
+        .planta-item {
+          grid-template-columns: 1fr;
+          justify-items: center;
+        }
+
+        .planta-info {
+          max-width: 360px;
+          padding: 32px 24px 40px;
+        }
+
+        .planta-info h3 {
+          font-size: 28px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .hero-title {
+          letter-spacing: 5px;
+        }
+
+        .convite-section,
+        .empreendimento-section,
+        .diferenciais-section,
+        .areas-section,
+        .localizacao-section,
+        .plantas-section,
+        .form-section {
+          padding: 60px 5%;
+        }
+
+        .convite-container {
+          display: flex;
+          flex-direction: column;
+          gap: 30px;
+        }
+
+        .convite-video-wrapper {
+          order: 1;
+        }
+
+        .convite-text {
+          order: 2;
+        }
+
+        .kitesurf-section {
+          display: none;
+        }
+
+        .conheca-makani-mobile {
+          display: block;
+          background: #f5f0e8;
+          padding: 40px 5% 0;
+        }
+
+        .conheca-card {
+          max-width: 480px;
+          margin: 0 auto 40px;
+          background: #dde4ea;
+          border-radius: 24px;
+          padding: 24px 20px 30px;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+          text-align: left;
+        }
+
+        .conheca-card h2 {
+          font-size: 26px;
+          line-height: 1.2;
+          color: #8b7355;
+          font-weight: 700;
+          margin-bottom: 20px;
+        }
+
+        .conheca-lista {
+          list-style: none;
+          margin: 0 0 24px;
+          padding: 0;
+        }
+
+        .conheca-lista li {
+          display: flex;
+          align-items: flex-start;
+          gap: 10px;
+          font-size: 15px;
+          color: #6b6b6b;
+          line-height: 1.5;
+          margin-bottom: 12px;
+        }
+
+        .check-bullet {
+          width: 26px;
+          height: 26px;
+          border-radius: 6px;
+          background: #8b7355;
+          color: #fff;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          font-size: 16px;
+        }
+
+        .btn-conheca {
+          display: block;
+          width: 100%;
+          text-align: center;
+          padding: 14px 0;
+          border-radius: 18px;
+          background: #fdfdfd;
+          color: #8b7355;
+          font-weight: 600;
+          font-size: 16px;
+          text-decoration: none;
+          box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Cards da área comuns no mobile */
+        .areas-slider {
+          gap: 18px;
+        }
+
+        .area-card {
+          width: 78vw;
+          aspect-ratio: 4 / 5;
+          border-radius: 28px;
+        }
+
+        /* Setas ficam menores no mobile */
+        .areas-arrow {
+          width: 46px;
+          height: 46px;
+          font-size: 26px;
+        }
+
+        .area-labels {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 18px;
+          margin-top: 28px;
+        }
+
+        .form-container {
+          padding: 40px 25px;
+        }
+
+        .whatsapp-float {
+          width: 60px;
+          height: 60px;
+          bottom: 20px;
+          right: 20px;
+        }
+
+        .whatsapp-float svg {
+          width: 32px;
+          height: 32px;
+        }
+
+        .footer {
+          padding: 40px 16px 30px;
+        }
+
+        .footer-social {
+          gap: 15px;
+        }
+
+        .social-icon {
+          width: 50px;
+          height: 50px;
+        }
+
+        .social-icon svg {
+          width: 20px;
+          height: 20px;
+        }
+
+        .footer-location h3 {
+          font-size: 22px;
+        }
+
+        .footer-location p,
+        .footer-company p {
+          font-size: 14px;
+        }
+
+        .footer-company h4 {
+          font-size: 18px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div
+        class="hero-bg"
+        style="background-image: url('banner/bannermakami.jpg')"
+      ></div>
+
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1 class="hero-title"></h1>
+      </div>
+    </section>
+
+    <!-- SEÇÃO CONVITE -->
+    <section class="convite-section">
+      <div class="convite-container">
+        <div class="convite-text">
+          <p>
+            O <strong>Makani</strong> é um empreendimento residencial de alto
+            padrão que une sofisticação, natureza e estilo de vida à beira-mar.
+            Localizado a apenas <strong>200 metros da Praia do Cumbuco</strong>,
+            conhecida mundialmente como a meca do <strong>kitesurf</strong>, o
+            projeto foi pensado para oferecer conforto, bem-estar e conexão com
+            o ambiente natural.
+          </p>
+
+          <p>
+            Com uma arquitetura contemporânea e áreas comuns planejadas para
+            relaxamento e lazer, o Makani representa mais do que um imóvel:
+            <strong
+              >é um convite a viver a leveza do vento, a brisa do mar e a
+              tranquilidade de um verdadeiro refúgio.</strong
+            >
+          </p>
+        </div>
+
+        <div class="convite-video-wrapper">
+          <h2>Um convite para viver o essencial</h2>
+
+          <div class="convite-video">
+            <iframe
+              src="https://www.youtube.com/embed/W4EZpoYQJ4w?si=l9vq6R7mIzZNzZj6"
+              title="Makani Beach Residence"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO EMPREENDIMENTO -->
+    <section class="empreendimento-section">
+      <div class="empreendimento-container">
+        <img
+          src="empreendimento/predio.jpg"
+          alt="Makani Beach Residence"
+          class="empreendimento-image"
+        />
+      </div>
+    </section>
+
+    <!-- SEÇÃO DIFERENCIAIS -->
+    <section class="diferenciais-section">
+      <div class="diferenciais-container">
+        <div class="diferenciais-gallery">
+          <div class="gallery-track">
+            <img src="diferenciais/imagem1.png" alt="Diferencial 1" />
+            <img src="diferenciais/imagem2.png" alt="Diferencial 2" />
+            <img src="diferenciais/imagem3.jpg" alt="Diferencial 3" />
+            <img src="diferenciais/imagem4.jpg" alt="Diferencial 4" />
+          </div>
+
+          <div class="gallery-arrows">
+            <button class="arrow prev" type="button" aria-label="Anterior">
+              ‹
+            </button>
+            <button class="arrow next" type="button" aria-label="Próxima">
+              ›
+            </button>
+          </div>
+        </div>
+
+        <div class="diferenciais-text">
+          <h2>Diferenciais do Makani Beach Residence</h2>
+
+          <div class="diferencial-item">
+            <div class="check-icon">✓</div>
+            <p>Piscina com deck molhado para momentos de relaxamento.</p>
+          </div>
+
+          <div class="diferencial-item">
+            <div class="check-icon">✓</div>
+            <p>
+              Espaço gourmet com churrasqueira, perfeito para reunir amigos e
+              família.
+            </p>
+          </div>
+
+          <div class="diferencial-item">
+            <div class="check-icon">✓</div>
+            <p>
+              Academia equipada, ideal para manter a rotina de treinos mesmo nas
+              férias.
+            </p>
+          </div>
+
+          <div class="diferencial-item">
+            <div class="check-icon">✓</div>
+            <p>
+              Guarda-kite exclusivo, perfeito para os praticantes de kitesurf.
+            </p>
+          </div>
+
+          <a
+            href="https://contato.seuimovel.com.br/makani"
+            class="btn-saiba"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Saiba mais
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO KITESURF (DESKTOP) -->
+    <section class="kitesurf-section">
+      <div
+        class="kitesurf-bg"
+        style="background-image: url('banner/kitesurf.jpg')"
+      ></div>
+
+      <div class="kitesurf-content">
+        <div class="kitesurf-box">
+          <h2>Os ventos perfeitos para o Kitesurf</h2>
+          <p>
+            No Makani Beach Residence, você encontrará o cenário perfeito para
+            <strong> viver sua paixão pelo kitesurf</strong>. Projetado para
+            integrar conforto e aventura, o empreendimento está estrategicamente
+            posicionado para oferecer acesso rápido aos melhores pontos para o
+            esporte, enquanto os ventos constantes criam as condições ideais
+            para transformar cada sessão em uma experiência inesquecível.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO ÁREAS COMUNS (AGORA COM SETAS) -->
+    <section class="areas-section">
+      <div class="areas-container">
+        <div class="areas-slider-wrap">
+          <button
+            class="areas-arrow prev"
+            type="button"
+            aria-label="Voltar imagens"
+            id="areasPrev"
+          >
+            ‹
+          </button>
+
+          <div class="areas-slider" id="areasSlider" aria-label="Galeria áreas">
+            <div class="area-card">
+              <img src="partesdoap/areadelazer.jpg" alt="Sala" />
+            </div>
+
+            <div class="area-card">
+              <img src="partesdoap/banheiro.jpg" alt="Banheiro" />
+            </div>
+
+            <div class="area-card">
+              <img src="partesdoap/piscina.jpg" alt="Área de lazer" />
+            </div>
+
+            <div class="area-card">
+              <img src="partesdoap/areadelazer.jpg" alt="Piscina" />
+            </div>
+
+            <div class="area-card">
+              <img src="partesdoap/quarto.jpg" alt="Quarto" />
+            </div>
+
+            <div class="area-card">
+              <img src="partesdoap/banheiro.jpg" alt="Varanda" />
+            </div>
+          </div>
+
+          <button
+            class="areas-arrow next"
+            type="button"
+            aria-label="Avançar imagens"
+            id="areasNext"
+          >
+            ›
+          </button>
+        </div>
+
+        <div class="area-labels">
+          <div class="label-column">
+            <div class="area-label">
+              <div class="bullet"></div>
+              <span>Academia</span>
+            </div>
+            <div class="area-label">
+              <div class="bullet"></div>
+              <span>Estacionamento</span>
+            </div>
+          </div>
+
+          <div class="label-column">
+            <div class="area-label">
+              <div class="bullet"></div>
+              <span>Deck Gourmet</span>
+            </div>
+            <div class="area-label">
+              <div class="bullet"></div>
+              <span>Piscina</span>
+            </div>
+          </div>
+
+          <div class="label-column">
+            <div class="area-label">
+              <div class="bullet"></div>
+              <span>Salão de Festas</span>
+            </div>
+            <div class="area-label">
+              <div class="bullet"></div>
+              <span>Espaço Gourmet</span>
+            </div>
+          </div>
+
+          <div class="label-column">
+            <div class="area-label">
+              <div class="bullet"></div>
+              <span>Guarderia Kite</span>
+            </div>
+            <div class="area-label">
+              <div class="bullet"></div>
+              <span>Guarita</span>
+            </div>
+          </div>
+
+          <div class="label-column">
+            <div class="area-label">
+              <div class="bullet"></div>
+              <span>Elevador</span>
+            </div>
+            <div class="area-label">
+              <div class="bullet"></div>
+              <span>Varanda</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO LOCALIZAÇÃO -->
+    <section class="localizacao-section">
+      <div class="localizacao-container">
+        <div class="localizacao-header">
+          <h2>Localização privilegiada,</h2>
+          <p>Com acesso facilitado à Região Metropolitana de Fortaleza</p>
+        </div>
+
+        <div class="mapa-container">
+          <iframe
+            class="mapa-iframe"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Makani+Beach+Residence+Cumbuco&output=embed"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO CONHEÇA O MAKANI (SÓ MOBILE) -->
+    <section class="conheca-makani-mobile">
+      <div class="conheca-card">
+        <h2>Conheça o Makani</h2>
+
+        <ul class="conheca-lista">
+          <li>
+            <span class="check-bullet">✓</span>
+            Piscina com deck molhado para momentos de relaxamento.
+          </li>
+          <li>
+            <span class="check-bullet">✓</span>
+            Espaço gourmet com churrasqueira, perfeito para reunir amigos e
+            família.
+          </li>
+          <li>
+            <span class="check-bullet">✓</span>
+            Academia equipada, ideal para manter a rotina de treinos mesmo nas
+            férias.
+          </li>
+          <li>
+            <span class="check-bullet">✓</span>
+            Guarda-kite exclusivo, perfeito para os praticantes de kitesurf.
+          </li>
+        </ul>
+
+        <a
+          href="https://contato.seuimovel.com.br/makani"
+          class="btn-conheca"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Saiba mais
+        </a>
+      </div>
+    </section>
+
+    <!-- SEÇÃO PLANTAS -->
+    <section class="plantas-section">
+      <div class="plantas-container">
+        <h2 class="plantas-title">Escolha o tamanho ideal para você:</h2>
+
+        <div class="planta-item">
+          <img src="planta/01.jpeg" alt="Planta 65m²" class="planta-image" />
+          <div class="planta-info">
+            <h3>Apto 65m²</h3>
+            <div class="planta-feature">
+              <div class="check-icon">✓</div>
+              <p>2 quartos sendo 1 suíte</p>
+            </div>
+            <div class="planta-feature">
+              <div class="check-icon">✓</div>
+              <p>Vista Mar ou Garden Privativo</p>
+            </div>
+            <div class="planta-feature">
+              <div class="check-icon">✓</div>
+              <p>Varanda Gourmet</p>
+            </div>
+            <div class="planta-feature">
+              <div class="check-icon">✓</div>
+              <p>1 vaga de garagem</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="planta-item">
+          <img
+            src="planta/planta2.jpeg"
+            alt="Planta 83m²"
+            class="planta-image"
+          />
+          <div class="planta-info">
+            <h3>Apto 83m²</h3>
+            <div class="planta-feature">
+              <div class="check-icon">✓</div>
+              <p>3 quartos sendo 2 suítes</p>
+            </div>
+            <div class="planta-feature">
+              <div class="check-icon">✓</div>
+              <p>Vista Mar ou Garden Privativo</p>
+            </div>
+            <div class="planta-feature">
+              <div class="check-icon">✓</div>
+              <p>Varanda Gourmet</p>
+            </div>
+            <div class="planta-feature">
+              <div class="check-icon">✓</div>
+              <p>Até 2 vagas de garagem</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="planta-item">
+          <img src="planta/03.jpeg" alt="Planta 87m²" class="planta-image" />
+          <div class="planta-info">
+            <h3>Apto 87m²</h3>
+            <div class="planta-feature">
+              <div class="check-icon">✓</div>
+              <p>3 quartos sendo 3 suítes</p>
+            </div>
+            <div class="planta-feature">
+              <div class="check-icon">✓</div>
+              <p>Vista Mar ou Garden Privativo</p>
+            </div>
+            <div class="planta-feature">
+              <div class="check-icon">✓</div>
+              <p>Varanda Gourmet</p>
+            </div>
+            <div class="planta-feature">
+              <div class="check-icon">✓</div>
+              <p>Até 3 vagas de garagem</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO FORMULÁRIO -->
+    <section class="form-section">
+      <div class="form-container">
+        <h2>Agende uma visita</h2>
+
+        <form id="visitaForm" novalidate>
+          <div class="form-group">
+            <input type="text" name="nome" placeholder="* Nome" required />
+          </div>
+
+          <div class="form-group">
+            <input type="email" name="email" placeholder="* E-mail" required />
+          </div>
+
+          <div class="form-group">
+            <input type="tel" name="telefone" placeholder="Telefone" required />
+          </div>
+
+          <button type="submit" class="btn-submit" id="btnVisita">
+            Quero mais informações
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- WHATSAPP FLOAT -->
+    <a
+      href="https://contato.seuimovel.com.br/makani"
+      class="whatsapp-float"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="WhatsApp"
+    >
+      <svg viewBox="0 0 32 32">
+        <path
+          d="M16 0c-8.837 0-16 7.163-16 16 0 2.825 0.737 5.607 2.137 8.048l-2.137 7.952 8.188-2.113c2.35 1.312 5.019 2.113 7.812 2.113 8.837 0 16-7.163 16-16s-7.163-16-16-16zM16 29.5c-2.547 0-5.043-0.725-7.2-2.1l-0.518-0.3-5.362 1.387 1.4-5.213-0.337-0.55c-1.512-2.238-2.313-4.838-2.313-7.537 0-7.45 6.05-13.5 13.5-13.5s13.5 6.05 13.5 13.5-6.05 13.5-13.5 13.5zM22.988 19.35c-0.387-0.2-2.3-1.137-2.662-1.262-0.363-0.138-0.625-0.2-0.887 0.2s-1.025 1.262-1.25 1.525c-0.237 0.262-0.462 0.3-0.85 0.1s-1.65-0.612-3.137-1.938c-1.163-1.037-1.95-2.325-2.175-2.713-0.225-0.387-0.025-0.6 0.175-0.787 0.175-0.175 0.387-0.463 0.575-0.688 0.2-0.225 0.263-0.387 0.4-0.637 0.137-0.263 0.063-0.488-0.038-0.688s-0.887-2.137-1.213-2.925c-0.325-0.775-0.65-0.663-0.887-0.675-0.225-0.012-0.487-0.012-0.75-0.012s-0.7 0.1-1.063 0.488c-0.363 0.387-1.387 1.35-1.387 3.3s1.413 3.825 1.613 4.088c0.2 0.262 2.8 4.275 6.788 5.988 0.95 0.412 1.688 0.65 2.263 0.837 0.95 0.3 1.813 0.262 2.5 0.162 0.762-0.112 2.3-0.937 2.625-1.85 0.325-0.912 0.325-1.688 0.225-1.85-0.087-0.175-0.35-0.275-0.737-0.475z"
+        />
+      </svg>
+    </a>
+
+    <!-- RODAPÉ -->
+    <footer class="footer">
+      <div class="footer-container">
+        <!-- Social Icons -->
+        <div class="footer-social">
+          <a href="#" class="social-icon" target="_blank" aria-label="Facebook">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+              />
+            </svg>
+          </a>
+          <a href="#" class="social-icon" target="_blank" aria-label="Twitter">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"
+              />
+            </svg>
+          </a>
+          <a
+            href="#"
+            class="social-icon"
+            target="_blank"
+            aria-label="Instagram"
+          >
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"
+              />
+            </svg>
+          </a>
+          <a href="#" class="social-icon" target="_blank" aria-label="YouTube">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+              />
+            </svg>
+          </a>
+        </div>
+
+        <div class="footer-location">
+          <h3>Makani Beach Residence</h3>
+          <p>Av. dos Coqueiros, Praia do Cumbuco</p>
+          <p>Caucaia – CE, 61619-010</p>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-logo">
+          <img src="logo/logo.png" alt="Imobiliária RE/MAX Seu Imóvel" />
+        </div>
+
+        <div class="footer-company">
+          <h4>RE/MAX Seu Imóvel</h4>
+          <p>Avenida Washington Soares, 8660 B</p>
+          <p>Messejana, Fortaleza - CE, 60841-032</p>
+        </div>
+
+        <div class="footer-legal">
+          <p>Copyright © Remax Seu Imóvel – Todos os direitos reservados.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Efeito parallax simples do HERO
+      window.addEventListener("scroll", function () {
+        const scrolled = window.pageYOffset;
+        const heroBg = document.querySelector(".hero-bg");
+        if (heroBg && scrolled < window.innerHeight) {
+          heroBg.style.transform = `translateY(${scrolled * 0.5}px)`;
+        }
+      });
+
+      // Carrossel dos diferenciais
+      const track = document.querySelector(".gallery-track");
+      const slides = document.querySelectorAll(".gallery-track img");
+      const prevBtn = document.querySelector(".arrow.prev");
+      const nextBtn = document.querySelector(".arrow.next");
+
+      if (track && slides.length && prevBtn && nextBtn) {
+        let currentIndex = 0;
+
+        function updateGallery() {
+          const offset = -currentIndex * 100;
+          track.style.transform = `translateX(${offset}%)`;
+        }
+
+        nextBtn.addEventListener("click", () => {
+          currentIndex = (currentIndex + 1) % slides.length;
+          updateGallery();
+        });
+
+        prevBtn.addEventListener("click", () => {
+          currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+          updateGallery();
+        });
+      }
+
+      // ENVIO PARA N8N
+      const N8N_WEBHOOK =
+        "https://automacao.system.seuimovel.com.br/webhook/lead-site";
+
+      async function sendLeadToN8N({ nome, email, telefone, origem }) {
+        const body = new URLSearchParams();
+        body.append("nome", nome || "");
+        body.append("email", email || "");
+        body.append("telefone", telefone || "");
+        body.append("origem", origem || "Makani - Formulário");
+
+        const resp = await fetch(N8N_WEBHOOK, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+          },
+          body,
+        });
+
+        if (!resp.ok) {
+          const text = await resp.text().catch(() => "");
+          throw new Error(`Erro ${resp.status}: ${text}`);
+        }
+
+        return true;
+      }
+
+      const visitaForm = document.getElementById("visitaForm");
+      if (visitaForm) {
+        visitaForm.addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const btn = document.getElementById("btnVisita");
+          const originalText = btn?.textContent || "Quero mais informações";
+
+          const nome = (
+            this.querySelector('input[name="nome"]')?.value || ""
+          ).trim();
+          const email = (
+            this.querySelector('input[name="email"]')?.value || ""
+          ).trim();
+          const telefone = (
+            this.querySelector('input[name="telefone"]')?.value || ""
+          ).trim();
+
+          if (!nome || !email || !telefone) {
+            alert("⚠️ Preencha nome, e-mail e telefone.");
+            return;
+          }
+
+          try {
+            if (btn) {
+              btn.disabled = true;
+              btn.textContent = "ENVIANDO...";
+            }
+
+            await sendLeadToN8N({
+              nome,
+              email,
+              telefone,
+              origem: "Makani - Formulário Visita",
+            });
+
+            alert("✅ Cadastro enviado! Entraremos em contato em breve.");
+            this.reset();
+          } catch (err) {
+            console.error("❌ Erro ao enviar:", err);
+            alert(
+              "❌ Não consegui enviar agora. Abra o Console (F12) e me mande o erro."
+            );
+          } finally {
+            if (btn) {
+              btn.disabled = false;
+              btn.textContent = originalText;
+            }
+          }
+        });
+      }
+
+      // SETAS + SCROLL ÁREAS COMUNS
+      const areasSlider = document.getElementById("areasSlider");
+      const areasPrev = document.getElementById("areasPrev");
+      const areasNext = document.getElementById("areasNext");
+
+      function getStep() {
+        const card = areasSlider?.querySelector(".area-card");
+        if (!card) return 320;
+        const styles = window.getComputedStyle(areasSlider);
+        const gap = parseFloat(styles.columnGap || styles.gap || "0") || 0;
+        return card.getBoundingClientRect().width + gap;
+      }
+
+      function areasScrollBy(dir) {
+        if (!areasSlider) return;
+        const step = getStep();
+        areasSlider.scrollBy({ left: dir * step, behavior: "smooth" });
+      }
+
+      if (areasPrev && areasNext && areasSlider) {
+        areasPrev.addEventListener("click", () => areasScrollBy(-1));
+        areasNext.addEventListener("click", () => areasScrollBy(1));
+      }
+
+      // Auto-scroll Áreas (opcional)
+      if (areasSlider) {
+        let scrollAmount = 0;
+
+        setInterval(() => {
+          const maxScroll = areasSlider.scrollWidth - areasSlider.clientWidth;
+          const step = getStep();
+
+          scrollAmount += step;
+          if (scrollAmount >= maxScroll - 5) scrollAmount = 0;
+
+          areasSlider.scrollTo({ left: scrollAmount, behavior: "smooth" });
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>
